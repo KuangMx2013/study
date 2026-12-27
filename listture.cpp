@@ -89,10 +89,9 @@ void tailinsert(int x, Node *&head, Node *&tail) {
 void insert(int x, int y, Node *&head, Node *&tail) {
   bool ok=1;
   Node *p = find(x, head);
-  if (p == head){    headinsret(y, head, tail);
-                     ok=0;
-                }
-  else if (p == tail){
+  if(!p)return;
+  if (p == tail){   
+   
     tailinsert(y, head, tail);
     ok=0;
   }
