@@ -37,6 +37,7 @@ Node *find(int x, Node *&head) {
 }
 void kill(int x, Node *&head, Node *&tail) {
   Node *p = find(x, head);
+  if(!P)return;
   bool kil = 0;
   if (p == head) {
     head = p->next;
@@ -106,6 +107,7 @@ int main() {
   }
   while (m--) {
     int x; // 1为头插，2尾，3删除，4中间插入
+    cin>>x;
     if (x == 1) {
       int y;
       cin >> y;
