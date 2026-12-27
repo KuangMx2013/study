@@ -39,25 +39,32 @@ void kill(int x, Node *&head, Node *&tail) {
   Node *p = find(x, head);
   if(!p)return;
   bool kil = 0;
-  if (p == head) {
+  if (p == head && p == tail) {
+  head = tail = nullptr;
+  delete p;
+  listsize--;
+  return;
+}
+
+  else if (p == head) {
     head = p->next;
     p->next->myhead = nullptr;
     p->next = nullptr;
     delete (p);
     kil = 1;
   }
-else  if (p == tail) {
+else  if (p == tail) 
     tail = p->myhead;
     p->myhead->next = nullptr;
     p->myhead = nullptr;
-    delete (p);
+    delete p;
     kil = 1;
   }
   if (!kil) {
     p->myhead->next = p->next;
     p->next->myhead = p->myhead;
     p->next = p->myhead = nullptr;
-    delete (p);
+    delete p;
   }
   listsize--;
   return;
