@@ -37,7 +37,7 @@ Node *find(int x, Node *&head) {
 }
 void kill(int x, Node *&head, Node *&tail) {
   Node *p = find(x, head);
-  if(!P)return;
+  if(!p)return;
   bool kil = 0;
   if (p == head) {
     head = p->next;
@@ -46,7 +46,7 @@ void kill(int x, Node *&head, Node *&tail) {
     delete (p);
     kil = 1;
   }
-  if (p == tail) {
+else  if (p == tail) {
     tail = p->myhead;
     p->myhead->next = nullptr;
     p->myhead = nullptr;
@@ -63,8 +63,10 @@ void kill(int x, Node *&head, Node *&tail) {
   return;
 }
 void tailinsert(int x, Node *&head, Node *&tail) {
-  if (listsize == 0)
-    headinsret(x, head, tail);
+  bool i=0;
+  if (listsize == 0){    headinsret(x, head, tail);
+                         i=1;
+                    }
   else {
     Node *node = new Node;
     node->myhead = tail;
@@ -73,11 +75,12 @@ void tailinsert(int x, Node *&head, Node *&tail) {
     node->next = nullptr;
     tail = node;
   }
+  if(!i)
   listsize++;
   return;
 }
 void insert(int x, int y, Node *&head, Node *&tail) {
-  bool i=1;
+  bool ok=1;
   Node *p = find(x, head);
   if (p == head){    headinsret(y, head, tail);
                      ok=0;
@@ -91,7 +94,10 @@ void insert(int x, int y, Node *&head, Node *&tail) {
     node->data = y;
     node->myhead = p;
     node->next = p->next;
+    if(p->next)
+      p->next->myhead=node;
     p->next = node;
+    
   }
   if(ok)
   listsize++;
