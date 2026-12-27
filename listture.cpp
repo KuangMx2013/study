@@ -33,7 +33,7 @@ Node *find(int x, Node *&head) {
       return p;
     p = p->next;
   }
-  return nullptr
+  return nullptr;
 }
 void kill(int x, Node *&head, Node *&tail) {
   Node *p = find(x, head);
