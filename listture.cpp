@@ -26,14 +26,14 @@ void headinsret(int x, Node *&head, Node *&tail) {
   listsize++;
   return;
 }
-Node *&find(int x, Node *&head) {
+Node *find(int x, Node *&head) {
   Node *p = head;
   while (p) {
     if (p->data == x)
       return p;
     p = p->next;
   }
-  cout << "Not" << endl;
+  return nullptr
 }
 void kill(int x, Node *&head, Node *&tail) {
   Node *p = find(x, head);
@@ -76,11 +76,15 @@ void tailinsert(int x, Node *&head, Node *&tail) {
   return;
 }
 void insert(int x, int y, Node *&head, Node *&tail) {
+  bool i=1;
   Node *p = find(x, head);
-  if (p == head)
-    headinsret(y, head, tail);
-  else if (p == tail)
+  if (p == head){    headinsret(y, head, tail);
+                     ok=0;
+                }
+  else if (p == tail){
     tailinsert(y, head, tail);
+    ok=0;
+  }
   else {
     Node *node = new Node;
     node->data = y;
@@ -88,6 +92,7 @@ void insert(int x, int y, Node *&head, Node *&tail) {
     node->next = p->next;
     p->next = node;
   }
+  if(ok)
   listsize++;
   return;
 }
