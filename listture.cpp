@@ -53,7 +53,7 @@ void kill(int x, Node *&head, Node *&tail) {
     delete (p);
     kil = 1;
   }
-else  if (p == tail) 
+else  if (p == tail) {
     tail = p->myhead;
     p->myhead->next = nullptr;
     p->myhead = nullptr;
